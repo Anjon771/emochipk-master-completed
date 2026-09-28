@@ -1,0 +1,211 @@
+import './globals.css'
+import type { Metadata, Viewport } from 'next'
+import { Cormorant_Garamond, Inter } from 'next/font/google'
+
+import Script from 'next/script'
+import { Providers } from '@/app/providers'
+import { CartProvider } from '@/lib/cart-context'
+import { Toaster } from '@/components/ui/sonner'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/next'
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-cormorant',
+  display: 'swap',
+})
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://executivemochi.pk'),
+  title: {
+    default: 'Executive Mochi - Luxury Handcrafted Footwear',
+    template: '%s | Executive Mochi',
+  },
+  description: 'Discover premium handcrafted leather shoes from Pakistan. Executive Mochi offers luxury formal shoes, boots, loafers, and traditional Peshawaris crafted by master artisans.',
+  keywords: [
+    'Executive Mochi',
+    'executive mochi shoes',
+    'Executive Mochi Pakistan',
+    'super shoes',
+    'servis',
+    'bata',
+    'executive',
+    'luxury shoes',
+    'handcrafted footwear',
+    'premium leather shoes',
+    'handmade shoes',
+    'formal shoes',
+    'loafers',
+    'leather boots',
+    'oxfords',
+    'brogues',
+    'Peshawari chappal',
+    'Kaptaan chappal',
+    'traditional Pakistani footwear',
+    'pure leather',
+    'bespoke footwear',
+    'mens premium footwear',
+    'Pakistani shoes',
+    'executive shoes',
+    'servis shoes',
+    'bata shoes',
+    'super shoes',
+    'mochi shoes',
+    'handmade in Pakistan'
+  ],
+  authors: [{ name: 'Executive Mochi' }],
+  creator: 'Executive Mochi',
+  publisher: 'Executive Mochi',
+  formatDetection: { email: false, address: false, telephone: false },
+  openGraph: {
+    type: 'website',
+    locale: 'en_PK',
+    url: 'https://executivemochi.pk',
+    siteName: 'Executive Mochi',
+    title: 'Executive Mochi - Luxury Handcrafted Footwear',
+    description: 'Discover premium handcrafted leather shoes from Pakistan.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Executive Mochi - Luxury Handcrafted Footwear',
+    description: 'Discover premium handcrafted leather shoes from Pakistan.',
+  },
+  robots: { index: true, follow: true },
+  verification: {
+    google: 'm11vzPasgLl-12Xr6HDhP0jGCr3NFijjjUK-ryBdUSo',
+  },
+  other: {
+    'google-adsense-account': 'ca-pub-1351871288722699',
+  },
+  icons: {
+    icon: '/logo.ico',
+    apple: '/logo.ico',
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f5f3ef' },
+    { media: '(prefers-color-scheme: dark)', color: '#2d2820' },
+  ],
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
+      <head>
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1351871288722699"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+        {/* Google Analytics (gtag.js) */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-Q5439XSE2S"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-Q5439XSE2S');
+          `}
+        </Script>
+        {/* Meta Pixel */}
+        <Script id="meta-pixel" strategy="afterInteractive">
+          {`
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '2488482501579231');
+            fbq('track', 'PageView');
+          `}
+        </Script>
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: 'none' }}
+            src="https://www.facebook.com/tr?id=2488482501579231&ev=PageView&noscript=1"
+            alt=""
+          />
+        </noscript>
+      </head>
+      <body className="font-sans antialiased min-h-screen">
+        <Providers>
+          <CartProvider>
+            {children}
+            <Toaster />
+            <Analytics />
+            <SpeedInsights />
+            <JsonLd
+              data={{
+                "@context": "https://schema.org",
+                "@graph": [
+                  {
+                    "@type": "Organization",
+                    "@id": "https://executivemochi.pk/#organization",
+                    "name": "Executive Mochi",
+                    "url": "https://executivemochi.pk",
+                    "logo": {
+                      "@type": "ImageObject",
+                      "url": "https://executivemochi.pk/logo.ico",
+                      "width": 512,
+                      "height": 512
+                    },
+                    "description": "Premium handcrafted leather shoes from Pakistan.",
+                    "address": {
+                      "@type": "PostalAddress",
+                      "addressLocality": "Pasrur",
+                      "addressRegion": "Sialkot",
+                      "addressCountry": "Pakistan"
+                    },
+                    "contactPoint": {
+                      "@type": "ContactPoint",
+                      "telephone": "+92-300-6314988",
+                      "contactType": "customer service"
+                    }
+                  },
+                  {
+                    "@type": "WebSite",
+                    "@id": "https://executivemochi.pk/#website",
+                    "url": "https://executivemochi.pk",
+                    "name": "Executive Mochi",
+                    "publisher": { "@id": "https://executivemochi.pk/#organization" },
+                    "potentialAction": {
+                      "@type": "SearchAction",
+                      "target": "https://executivemochi.pk/shop?q={search_term_string}",
+                      "query-input": "required name=search_term_string"
+                    }
+                  }
+                ]
+              }}
+            />
+          </CartProvider>
+        </Providers>
+
+      </body>
+    </html>
+  )
+}
